@@ -1,0 +1,25 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "build": "node --check src/index.js",
+    "test": "node --test",
+    "db:migrate": "node src/scripts/migrate.js",
+    "owner:reset-password": "node src/scripts/reset-owner-password.js",
+    "owner:configure-development": "node src/scripts/configure-development-owner.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.15.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,9 @@
+ALTER TABLE admin_payment_settings ADD COLUMN IF NOT EXISTS qr_image BYTEA;
+ALTER TABLE admin_payment_settings ADD COLUMN IF NOT EXISTS qr_mime TEXT;
+CREATE TABLE IF NOT EXISTS payment_settings_audit (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  actor_id TEXT NOT NULL,
+  setting_id TEXT NOT NULL,
+  action TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
